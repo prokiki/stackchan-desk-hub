@@ -1,0 +1,26 @@
+# Secrets & personal configs
+hub/.env
+hub/shortcuts_signed/
+hub/avatars/
+hub/bin/
+hub/logs/
+stickc-buddy/include/secrets.h
+stickc-buddy/backup/
+
+# Build & virtual environments
+.venv/
+**/.venv/
+.pio/
+**/.pio/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# OS & editor artifacts
+.DS_Store
+**/.DS_Store
+*.swp
+.vscode/
+.idea/

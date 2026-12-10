@@ -1,0 +1,40 @@
+[
+  {
+    "id": "M4",
+    "label": "Mac mini Hub",
+    "kind": "local_mac",
+    "host": "127.0.0.1"
+  },
+  {
+    "id": "MAIN",
+    "label": "Workstation Mac",
+    "kind": "ssh_mac",
+    "host": "192.168.1.101",
+    "user": "your-mac-user",
+    "port": 22
+  },
+  {
+    "id": "GW",
+    "label": "Gateway Mac",
+    "kind": "ssh_mac",
+    "host": "192.168.1.102",
+    "user": "your-gateway-user",
+    "port": 22
+  },
+  {
+    "id": "UBU",
+    "label": "Ubuntu Server",
+    "kind": "ssh_linux",
+    "host": "192.168.1.103",
+    "user": "ubuntu",
+    "port": 22
+  },
+  {
+    "id": "NAS",
+    "label": "Synology NAS",
+    "kind": "ssh_synology",
+    "host": "192.168.1.104",
+    "user": "your-nas-user",
+    "port": 22
+  }
+]
