@@ -10,6 +10,14 @@
 
 ---
 
+## 界面预览
+
+| 桌面总控 & 5 节点 Homelab / 能耗看板 | Siri & HomePod 一键导入签名捷径 |
+| :---: | :---: |
+| ![桌面总控看板](docs/images/desk-dashboard.png) | ![Siri 与 HomePod 配置](docs/images/siri-setup.png) |
+
+---
+
 ## 系统架构
 
 ```mermaid

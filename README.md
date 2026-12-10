@@ -10,6 +10,14 @@ A full-stack, local-first **AI Desk Companion & Homelab Control Hub** connecting
 
 ---
 
+## Preview
+
+| Desk Command & 5-Node Homelab Dashboard | Siri & One-Tap Signed Shortcuts |
+| :---: | :---: |
+| ![Desk Dashboard](docs/images/desk-dashboard.png) | ![Siri & HomePod Setup](docs/images/siri-setup.png) |
+
+---
+
 ## Architecture
 
 ```mermaid
