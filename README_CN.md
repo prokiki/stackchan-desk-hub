@@ -1,6 +1,14 @@
 # StackChan Desk Hub & M5StickC Plus Buddy
 
 <p align="center">
+  <a href="https://github.com/prokiki/stackchan-desk-hub/actions/workflows/ci.yml"><img src="https://github.com/prokiki/stackchan-desk-hub/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-34d399.svg" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/Python-3.12+-38bdf8.svg" alt="Python 3.12+">
+  <img src="https://img.shields.io/badge/PlatformIO-ESP32-fbbf24.svg" alt="PlatformIO ESP32">
+  <img src="https://img.shields.io/badge/Hardware-M5Stack%20CoreS3%20%2B%20StickC%20Plus-a78bfa.svg" alt="M5Stack">
+</p>
+
+<p align="center">
   <a href="README.md">English</a> · <b>简体中文</b>
 </p>
 
@@ -69,6 +77,17 @@ flowchart LR
 - **两段式硬件深度休眠（告别过夜掉电）**
   - **第 1 段浅熄屏**（电池供电无操作 25 秒）：关背光与屏幕、保留 MPU6886 抬腕秒亮与按住 M5 秒对讲。
   - **第 2 段硬件 Deep Sleep**（浅熄屏满 3 分钟仍无人动）：调用官方 `M5.Axp.SetSleep()` + `esp_deep_sleep_start()`，整机功耗降至约 **1–3 mA**（轻松待机数天）；短按正面 **M5 键（`GPIO37`）** 硬件唤醒并从 RTC 内存自动恢复休眠前页面与亮度。插着 USB 供电时永不进深度休眠。
+
+#### M5StickC Plus 按键与摇杆操作速查
+
+| 按键 / 摇杆 | 功能说明 |
+| :--- | :--- |
+| **侧键 B（短按）** | 循环切换 9 个功能页面 |
+| **正面 M5 键（长按）** | 无线对讲机（任意页面或浅熄屏下均支持按住即说） |
+| **正面 M5 键（短按）** | 触发当前页快捷操作（切模式 / 换头像 / 切音箱 / 拍照识物 / 立即刷新集群） |
+| **电源键（短按）** | 循环调节亮度（`68%` → `52%` → `36%` → 熄屏） |
+| **MiniJoyC 摇杆（云台页）** | 实时操控 StackChan 头部转向；按下摇杆中键一键回正 |
+| **正面 M5 键（深度休眠时）** | `GPIO37` 硬件唤醒（约 1.5 秒重连 Wi-Fi 并自动恢复休眠前页面） |
 
 ---
 

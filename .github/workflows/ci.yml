@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-secret-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax-check hub Python modules
+        run: python -m py_compile hub/*.py
+
+      - name: Verify no forbidden secret files or leaked tokens
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys
+
+          forbidden = [
+              "hub/.env",
+              "stickc-buddy/include/secrets.h",
+              "hub/shortcuts_signed",
+          ]
+          errors = []
+          for f in forbidden:
+              if pathlib.Path(f).exists():
+                  errors.append(f"Forbidden secret path committed: {f}")
+
+          patterns = {
+              "api_key": re.compile(r"\b(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b"),
+              "siri_token": re.compile(r"\bsc_[A-Za-z0-9]{12,}\b"),
+          }
+          for p in pathlib.Path(".").rglob("*"):
+              if not p.is_file() or ".git" in p.parts or p.suffix in {".png", ".jpg", ".gif"}:
+                  continue
+              txt = p.read_text(encoding="utf-8", errors="ignore")
+              for name, rx in patterns.items():
+                  for m in rx.findall(txt):
+                      if "demo" in m.lower() or "example" in m.lower():
+                          continue
+                      errors.append(f"Potential secret ({name}) in {p}: {m[:12]}...")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("All syntax and secret checks passed.")
+          PY

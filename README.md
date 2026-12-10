@@ -1,6 +1,14 @@
 # StackChan Desk Hub & M5StickC Plus Buddy
 
 <p align="center">
+  <a href="https://github.com/prokiki/stackchan-desk-hub/actions/workflows/ci.yml"><img src="https://github.com/prokiki/stackchan-desk-hub/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-34d399.svg" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/Python-3.12+-38bdf8.svg" alt="Python 3.12+">
+  <img src="https://img.shields.io/badge/PlatformIO-ESP32-fbbf24.svg" alt="PlatformIO ESP32">
+  <img src="https://img.shields.io/badge/Hardware-M5Stack%20CoreS3%20%2B%20StickC%20Plus-a78bfa.svg" alt="M5Stack">
+</p>
+
+<p align="center">
   <b>English</b> · <a href="README_CN.md">简体中文</a>
 </p>
 
@@ -69,6 +77,17 @@ flowchart LR
 - **2-Stage Hardware Deep Sleep**:
   - **Stage 1** (25 s idle on battery): backlight & ST7789 off, MPU6886 raise-to-wake + instant PTT.
   - **Stage 2** (3 min idle on battery): `M5.Axp.SetSleep()` + `esp_deep_sleep_start()` (~1–3 mA multi-day standby) with `GPIO37` hardware button wake & RTC page/brightness restore. Never deep-sleeps while on USB power.
+
+#### M5StickC Plus Controls Quick Reference
+
+| Control | Action |
+| :--- | :--- |
+| **Side Button B (Short Press)** | Switch across the 9 dashboard pages |
+| **Front M5 Button (Hold)** | Push-to-Talk walkie-talkie (works from any page & Stage-1 sleep) |
+| **Front M5 Button (Short Press)** | Page action (switch mode / theme / speaker / take photo / force cluster refresh) |
+| **Power Button (Short Press)** | Cycle screen brightness (`68%` → `52%` → `36%` → sleep) |
+| **MiniJoyC Stick (Page 4: Robot Head)** | Real-time pan/tilt steering; press stick center to re-center |
+| **Front M5 Button (From Deep Sleep)** | Hardware `GPIO37` wake (~1.5 s Wi-Fi reconnect, restores previous page) |
 
 ---
 
