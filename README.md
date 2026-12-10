@@ -1,5 +1,9 @@
 # StackChan Desk Hub & M5StickC Plus Buddy
 
+<p align="center">
+  <b>English</b> · <a href="README_CN.md">简体中文</a>
+</p>
+
 A full-stack, local-first **AI Desk Companion & Homelab Control Hub** connecting **M5Stack StackChan (CoreS3)**, **M5StickC Plus v1.1 + MiniJoyC Hat**, **Apple HomePod & Siri Shortcuts**, and a **multi-node Homelab cluster** (macOS / Linux / Synology NAS).
 
 > Built for low latency, zero cloud lock-in, and rock-solid daily reliability.
@@ -75,7 +79,7 @@ flowchart LR
 cd hub
 python3 -m venv .venv
 source .venv/bin/activate
-pip install aiohttp httpx python-dotenv edge-tts pyatv mcp faster-whisper pillow
+pip install -r requirements.txt
 
 cp .env.example .env
 # Edit .env with your LAN IP, LLM endpoint, and random STACKCHAN_SIRI_TOKEN
