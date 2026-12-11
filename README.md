@@ -142,6 +142,33 @@ pio run -t upload
 
 ---
 
+## Voice, TTS/STT & HomePod Configuration
+
+All voice pipeline settings live in `hub/.env` (see [`hub/.env.example`](hub/.env.example) for the complete template):
+
+| Variable | Default | Purpose |
+| :--- | :--- | :--- |
+| `STACKCHAN_TTS_ENGINE` | `edge-tts` | TTS backend (`edge-tts` / `voicevox` / macOS fallback) |
+| `STACKCHAN_EDGE_TTS_DEFAULT_VOICE` | `zh-CN-XiaoxiaoNeural` | Chinese TTS voice (e.g. `zh-CN-XiaoyiNeural`, `zh-CN-YunxiNeural`) |
+| `STACKCHAN_ENGLISH_VOICE` | `en-US-EmmaMultilingualNeural` | English practice buddy TTS voice (`en-US-AriaNeural`, etc.) |
+| `STACKCHAN_ENGLISH_RATE` | `-12%` | Slightly slower speech rate for English learning mode |
+| `STACKCHAN_FASTER_WHISPER_MODEL` | `small` | Local Whisper STT model (`tiny` / `base` / `small` / `medium`) |
+| `STACKCHAN_MAX_TURNS` | `12` | Max continuous follow-up turns before returning to idle |
+| `STACKCHAN_QUIET_START_HOUR` / `END_HOUR` | `23` / `7` | Nighttime quiet hours (suppresses proactive voice alerts) |
+| `STACKCHAN_HOMEPOD_VOLUME` | `60` | Default AirPlay 2 playback volume (`0–100`) |
+| `STACKCHAN_HOMEPOD_LIPSYNC_DELAY_S` | `1.75` | AirPlay buffer offset so StackChan lip-sync matches HomePod audio |
+| `STACKCHAN_MORNING_TARGET` | `living` | Dedicated HomePod key for morning briefings (`living`, `bedroom`, etc.) |
+| `HERMES_API_URL` / `HERMES_API_MODEL` | `127.0.0.1:8642` | OpenAI-compatible LLM / Agent gateway endpoint & model name |
+
+### Discovering Your HomePod Identifiers
+Run `atvremote scan` inside `hub/.venv` to find each HomePod's MAC/identifier on your LAN:
+```bash
+hub/.venv/bin/atvremote scan
+```
+Put the discovered IDs into `HOMEPOD_TARGETS` in `hub/homepod_audio.py` and `STACKCHAN_HOMEPOD_IDS` in `hub/.env`.
+
+---
+
 ## Security Notes
 - All control endpoints are restricted to private LAN IPs and authenticated via `STACKCHAN_SIRI_TOKEN`.
 - **Never commit** `hub/.env`, `hub/shortcuts_signed/`, `hub/logs/`, or `stickc-buddy/include/secrets.h` — all are excluded in `.gitignore`.

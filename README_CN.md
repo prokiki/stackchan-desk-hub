@@ -142,6 +142,33 @@ pio run -t upload
 
 ---
 
+## 语音、TTS/STT 与 HomePod 配置说明
+
+所有语音识别（Whisper）、语音合成（Edge-TTS）、英语陪练、VAD 静音判定与 HomePod 播放参数均通过 `hub/.env` 统一配置（完整模板见 [`hub/.env.example`](hub/.env.example)）：
+
+| 环境变量 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `STACKCHAN_TTS_ENGINE` | `edge-tts` | 语音合成引擎（支持 `edge-tts` / `voicevox` / macOS 本地回退） |
+| `STACKCHAN_EDGE_TTS_DEFAULT_VOICE` | `zh-CN-XiaoxiaoNeural` | 中文播报音色（可选 `zh-CN-XiaoyiNeural`、`zh-CN-YunxiNeural` 等） |
+| `STACKCHAN_ENGLISH_VOICE` | `en-US-EmmaMultilingualNeural` | 英语陪练模式音色（可选 `en-US-AriaNeural` 等） |
+| `STACKCHAN_ENGLISH_RATE` | `-12%` | 英语陪练语速（略微放慢，方便孩子跟读） |
+| `STACKCHAN_FASTER_WHISPER_MODEL` | `small` | 本地语音识别模型（`tiny` / `base` / `small` / `medium`） |
+| `STACKCHAN_MAX_TURNS` | `12` | 单次唤醒最大连续多轮对话轮数 |
+| `STACKCHAN_QUIET_START_HOUR` / `END_HOUR` | `23` / `7` | 夜间免打扰时段（屏蔽主动语音打扰） |
+| `STACKCHAN_HOMEPOD_VOLUME` | `60` | HomePod AirPlay 2 默认播报音量（`0–100`） |
+| `STACKCHAN_HOMEPOD_LIPSYNC_DELAY_S` | `1.75` | AirPlay 缓冲补偿秒数，让 StackChan 口型动画与 HomePod 发声对齐 |
+| `STACKCHAN_MORNING_TARGET` | `living` | 每日早报固定发声 HomePod（如 `living` / `bedroom`） |
+| `HERMES_API_URL` / `HERMES_API_MODEL` | `127.0.0.1:8642` | OpenAI 兼容大模型 / Agent 网关地址与模型名 |
+
+### 获取局域网 HomePod 设备标识
+在 `hub/.venv` 环境下运行 `atvremote scan`，即可扫描出家里所有 HomePod 的局域网标识（MAC / Identifier）：
+```bash
+hub/.venv/bin/atvremote scan
+```
+将扫描到的标识填入 `hub/homepod_audio.py` 中的 `HOMEPOD_TARGETS` 及 `hub/.env` 中的 `STACKCHAN_HOMEPOD_IDS` 即可免配对秒切发声设备。
+
+---
+
 ## 安全说明
 - 所有控制接口均限制仅允许局域网私有 IP 访问，并强制校验 `STACKCHAN_SIRI_TOKEN`。
 - **切勿提交** `hub/.env`、`hub/shortcuts_signed/`、`hub/logs/` 与 `stickc-buddy/include/secrets.h`（均已写入 `.gitignore`）。
